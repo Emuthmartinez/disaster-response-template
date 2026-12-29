@@ -56,8 +56,9 @@
   },
   "overrides": {
     "postcss": "^8.5.32",
-    "@node-minify/core": {
-      "glob": "10.5.0"
-    }
+    "glob": "14.0.9",
+    "minimatch@>=7": "11.0.31",
+    "ws": "8.23.4",
+    "terser": "5.51.4"
   }
 }

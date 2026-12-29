@@ -102,7 +102,8 @@ export async function enqueueSourceSync(
 /** Cancela jobs de sync pendientes/activos (p. ej. antes de resetear cursor). */
 export async function cancelSourceSyncJobs(sourceId?: string): Promise<number> {
   const q = queue(SOURCES_SYNC_QUEUE);
-  const jobs = await q.getJobs(["active", "waiting", "delayed", "paused"]);
+  // BullMQ 6 incluye los jobs de una cola pausada en "waiting".
+  const jobs = await q.getJobs(["active", "waiting", "delayed"]);
   let cancelled = 0;
   for (const job of jobs) {
     const data = job.data as SyncJobData;
