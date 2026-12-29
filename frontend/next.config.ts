@@ -141,14 +141,11 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
-  // Fija la raíz del workspace al root del monorepo (padre de frontend/), NO a
-  // este directorio: sin esto Turbopack infiere la raíz por lockfiles en
-  // carpetas superiores (p. ej. un pnpm-lock.yaml en el home) — pero fijarla al
-  // propio `frontend/` bloquea la resolución de `../../config/deployment.
-  // config.json` (fuera de este paquete, a propósito: un solo archivo de
-  // config compartido por frontend/backend/admin).
+  // OpenNext indica la raíz donde busca los manifiestos de standalone.
+  // El prebuild ya copia deployment.config.json al paquete. Sin OpenNext,
+  // conserva la raíz del monorepo para el layout que usa el Dockerfile.
   turbopack: {
-    root: path.join(import.meta.dirname, ".."),
+    root: process.env.NEXT_PRIVATE_OUTPUT_TRACE_ROOT || path.join(import.meta.dirname, ".."),
   },
   // No anunciar el stack (framework/versión) en cada respuesta vía el header
   // `X-Powered-By`. Sin coste, sin razón para dejarlo activo.
