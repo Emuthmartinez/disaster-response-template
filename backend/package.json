@@ -23,7 +23,7 @@
     "@aws-sdk/client-s3": "*",
     "@neondatabase/serverless": "^1.1.0",
     "bcryptjs": "^3.0.3",
-    "bullmq": "*",
+    "bullmq": "^6.9.7",
     "cookie-parser": "^1.4.7",
     "drizzle-orm": "^0.45.2",
     "express": "^5.3.0",
@@ -57,5 +57,11 @@
     "typescript-eslint": "^8.62.0",
     "vitest": "^4.1.12",
     "wrangler": "^4.160.0"
+  },
+  "overrides": {
+    "glob": "14.0.9",
+    "minimatch@>=7": "11.0.31",
+    "ws": "8.23.4",
+    "esbuild@<0.25.0": "0.28.2"
   }
 }

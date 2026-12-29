@@ -48,9 +48,8 @@ async function waitForTables(timeoutMs = 1_800_000) {
   const q = tablesQueue();
   const start = Date.now();
   while (true) {
-    const counts = await q.getJobCounts("waiting", "active", "delayed", "paused");
-    const pending =
-      (counts.waiting || 0) + (counts.active || 0) + (counts.delayed || 0) + (counts.paused || 0);
+    // BullMQ 6 counts jobs on a paused queue as waiting.
+    const pending = await q.getJobCountByTypes("waiting", "active", "delayed");
     if (pending === 0) break;
     if (Date.now() - start > timeoutMs) throw new Error("table migration timed out");
     await new Promise((r) => setTimeout(r, 3000));
